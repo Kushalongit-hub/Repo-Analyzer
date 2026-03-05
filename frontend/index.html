@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RepoAnalyzer - AI-powered repository analysis</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        body {
+            background-color: #000000;
+            color: #ffffff;
+            min-height: 100vh;
+        }
+        
+        /* Glow effect behind hero */
+        .hero-glow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 300px;
+            background: radial-gradient(ellipse at center, rgba(59, 130, 246, 0.3) 0%, rgba(59, 130, 246, 0.1) 40%, transparent 70%);
+            filter: blur(60px);
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        /* Search bar glow on focus */
+        .search-input:focus {
+            box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.5), 0 0 20px rgba(59, 130, 246, 0.3);
+        }
+        
+        /* Loading spinner */
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        .spinner {
+            width: 48px;
+            height: 48px;
+            border: 3px solid rgba(59, 130, 246, 0.2);
+            border-top-color: #3B82F6;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        /* Fade animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.4s ease forwards;
+        }
+        
+        /* Tab transitions */
+        .tab-content {
+            transition: opacity 0.3s ease;
+        }
+        
+        /* Card hover effects */
+        .hover-card {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        
+        .hover-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.2);
+        }
+        
+        /* Tech badge colors */
+        .badge-python { background: rgba(59, 130, 246, 0.2); color: #60A5FA; }
+        .badge-javascript { background: rgba(234, 179, 8, 0.2); color: #FACC15; }
+        .badge-typescript { background: rgba(59, 130, 246, 0.2); color: #3B82F6; }
+        .badge-rust { background: rgba(249, 115, 22, 0.2); color: #FB923C; }
+        .badge-go { background: rgba(6, 182, 212, 0.2); color: #22D3EE; }
+        .badge-java { background: rgba(239, 68, 68, 0.2); color: #F87171; }
+        .badge-react { background: rgba(6, 182, 212, 0.2); color: #22D3EE; }
+        .badge-nodejs { background: rgba(34, 197, 94, 0.2); color: #4ADE80; }
+        .badge-default { background: rgba(107, 114, 128, 0.2); color: #9CA3AF; }
+        
+        /* Scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #111111;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #333333;
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #444444;
+        }
+        
+        /* Mermaid diagram styling */
+        .mermaid {
+            background: transparent !important;
+        }
+    </style>
+</head>
+<body class="antialiased">
+    <!-- Top Bar -->
+    <nav class="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 py-4 bg-black/80 backdrop-blur-md border-b border-gray-800">
+        <div class="flex items-center gap-3">
+            <!-- Logo Icon -->
+            <svg class="w-8 h-8 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+            </svg>
+            <span class="text-xl font-bold text-white">RepoAnalyzer</span>
+        </div>
+        <button id="themeToggle" class="p-2 rounded-lg hover:bg-gray-800 transition-colors">
+            <svg id="sunIcon" class="w-5 h-5 text-yellow-500 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+            </svg>
+            <svg id="moonIcon" class="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+            </svg>
+        </button>
+    </nav>
+
+    <!-- STATE 1: HOME -->
+    <section id="homeState" class="min-h-screen flex flex-col items-center justify-center relative px-4 pt-20">
+        <div class="hero-glow"></div>
+        
+        <div class="relative z-10 text-center fade-in">
+            <h1 class="text-6xl md:text-8xl font-black text-white mb-6 tracking-tight">
+                Repo Analyzer
+            </h1>
+            <p class="text-xl md:text-2xl text-blue-400 mb-12 max-w-2xl mx-auto leading-relaxed">
+                AI-powered analysis for any public repository.
+            </p>
+            
+            <!-- Search Bar -->
+            <form id="searchForm" class="relative max-w-xl mx-auto mb-8">
+                <div class="relative">
+                    <input 
+                        type="text" 
+                        id="repoUrl" 
+                        class="search-input w-full px-6 py-4 bg-gray-900 border border-gray-700 rounded-full text-white placeholder-gray-500 focus:outline-none focus:border-blue-500 transition-all"
+                        placeholder="Enter a GitHub repo URL..."
+                        autocomplete="off"
+                    >
+                    <button 
+                        type="submit" 
+                        class="absolute right-2 top-1/2 -translate-y-1/2 p-3 bg-blue-600 hover:bg-blue-500 rounded-full transition-colors"
+                    >
+                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                    </button>
+                </div>
+            </form>
+            
+            <p class="text-gray-600 text-sm">
+                Paste any public GitHub URL to get started
+            </p>
+        </div>
+    </section>
+
+    <!-- STATE 2: LOADING -->
+    <section id="loadingState" class="hidden min-h-screen flex flex-col items-center justify-center px-4 pt-20">
+        <div class="spinner mb-8"></div>
+        <p id="loadingMessage" class="text-xl text-blue-400 font-medium">
+            Cloning repository...
+        </p>
+    </section>
+
+    <!-- STATE 3: RESULTS -->
+    <section id="resultsState" class="hidden min-h-screen px-4 pt-24 pb-12">
+        <!-- Back Button -->
+        <button id="backButton" class="mb-6 flex items-center gap-2 text-gray-400 hover:text-white transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+            </svg>
+            Analyze another repo
+        </button>
+
+        <!-- Tabs -->
+        <div class="flex gap-2 mb-8 overflow-x-auto pb-2">
+            <button class="tab-btn active px-6 py-2 rounded-full bg-blue-600 text-white font-medium transition-all" data-tab="overview">
+                Overview
+            </button>
+            <button class="tab-btn px-6 py-2 rounded-full bg-gray-800 text-gray-400 hover:bg-gray-700 font-medium transition-all" data-tab="modules">
+                Modules
+            </button>
+            <button class="tab-btn px-6 py-2 rounded-full bg-gray-800 text-gray-400 hover:bg-gray-700 font-medium transition-all" data-tab="architecture">
+                Architecture
+            </button>
+            <button class="tab-btn px-6 py-2 rounded-full bg-gray-800 text-gray-400 hover:bg-gray-700 font-medium transition-all" data-tab="dependencies">
+                Dependencies
+            </button>
+        </div>
+
+        <!-- Tab Content -->
+        <div class="tab-contents">
+            <!-- Overview Tab -->
+            <div id="overviewTab" class="tab-content">
+                <h2 id="projectName" class="text-4xl font-bold text-white mb-2"></h2>
+                <p id="oneLiner" class="text-xl text-blue-400 mb-8"></p>
+                
+                <div class="bg-gray-900 rounded-2xl p-8 mb-8 border border-gray-800">
+                    <h3 class="text-lg font-semibold text-white mb-4">Summary</h3>
+                    <p id="summary" class="text-gray-300 leading-relaxed"></p>
+                </div>
+
+                <div class="mb-8">
+                    <h3 class="text-lg font-semibold text-white mb-4">Tech Stack</h3>
+                    <div id="techStack" class="flex flex-wrap gap-2"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-gray-900 rounded-xl p-6 border border-gray-800">
+                        <h3 class="text-lg font-semibold text-white mb-4">Entry Points</h3>
+                        <ul id="entryPoints" class="space-y-2 font-mono text-sm"></ul>
+                    </div>
+                    <div class="bg-gray-900 rounded-xl p-6 border border-gray-800">
+                        <h3 class="text-lg font-semibold text-white mb-4">Notable Patterns</h3>
+                        <ul id="patterns" class="space-y-2"></ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modules Tab -->
+            <div id="modulesTab" class="tab-content hidden">
+                <div id="modulesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Modules rendered here -->
+                </div>
+            </div>
+
+            <!-- Architecture Tab -->
+            <div id="architectureTab" class="tab-content hidden">
+                <!-- Toolbar -->
+                <div class="flex flex-wrap gap-3 mb-6">
+                    <button id="editDiagramBtn" class="px-4 py-2 bg-gray-700 hover:bg-gray-600 rounded-lg text-white font-medium transition-colors flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path>
+                        </svg>
+                        Edit Diagram
+                    </button>
+                    <button id="downloadDiagramBtn" class="px-4 py-2 bg-gray-700 hover:bg-gray-600 rounded-lg text-white font-medium transition-colors flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                        </svg>
+                        Download
+                    </button>
+                    <select id="diagramTemplate" class="px-4 py-2 bg-gray-700 rounded-lg text-white font-medium border-none outline-none cursor-pointer">
+                        <option value="">Load Template...</option>
+                        <option value="flowchart">Flowchart</option>
+                        <option value="sequence">Sequence Diagram</option>
+                        <option value="class">Class Diagram</option>
+                        <option value="er">Entity Relationship</option>
+                        <option value="state">State Diagram</option>
+                        <option value="gantt">Gantt Chart</option>
+                        <option value="pie">Pie Chart</option>
+                        <option value="git">Git Graph</option>
+                        <option value="mindmap">Mindmap</option>
+                    </select>
+                </div>
+
+                <!-- Error Display -->
+                <div id="diagramError" class="hidden mb-4 p-4 bg-red-900/30 border border-red-500/50 rounded-xl text-red-400">
+                </div>
+
+                <!-- Diagram Viewer -->
+                <div id="diagramViewer" class="bg-gray-900 rounded-2xl p-8 border border-gray-800 min-h-[400px] flex items-center justify-center">
+                    <div id="mermaidDiagram" class="mermaid w-full">
+                        <!-- Mermaid diagram rendered here -->
+                    </div>
+                    <div id="diagramPlaceholder" class="text-center">
+                        <svg class="w-16 h-16 mx-auto mb-4 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2"></path>
+                        </svg>
+                        <p class="text-gray-500">No architecture diagram available</p>
+                        <p class="text-gray-600 text-sm mt-2">Create one using the Edit button above</p>
+                    </div>
+                </div>
+
+                <!-- Diagram Editor (hidden by default) -->
+                <div id="diagramEditor" class="hidden bg-gray-900 rounded-2xl p-6 border border-gray-800">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-lg font-semibold text-white">Edit Diagram</h3>
+                        <div class="flex gap-2">
+                            <button id="cancelEditBtn" class="px-4 py-2 bg-gray-700 hover:bg-gray-600 rounded-lg text-white transition-colors">
+                                Cancel
+                            </button>
+                            <button id="saveDiagramBtn" class="px-4 py-2 bg-blue-600 hover:bg-blue-500 rounded-lg text-white transition-colors">
+                                Save & View
+                            </button>
+                        </div>
+                    </div>
+                    <textarea 
+                        id="diagramCode" 
+                        class="w-full h-96 bg-black border border-gray-700 rounded-xl p-4 text-gray-300 font-mono text-sm resize-none focus:outline-none focus:border-blue-500"
+                        placeholder="Enter your Mermaid diagram code here...
+
+Example:
+graph TD
+    A[Start] --> B{Is it?}
+    B -->|Yes| C[OK]
+    B -->|No| D[End]"
+                    ></textarea>
+                    <p class="text-gray-500 text-sm mt-2">
+                        Supports: flowcharts, sequence diagrams, class diagrams, ER diagrams, state diagrams, gantt charts, pie charts, git graphs, and mindmaps.
+                        <a href="https://mermaid.js.org/syntax/flowchart.html" target="_blank" class="text-blue-400 hover:underline">View Mermaid documentation →</a>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Dependencies Tab -->
+            <div id="dependenciesTab" class="tab-content hidden">
+                <div id="depsContainer">
+                    <!-- Dependencies rendered here -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="main.js"></script>
+</body>
+</html>

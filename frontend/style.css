@@ -1,0 +1,71 @@
+/* Additional styles for light mode */
+body.light-mode {
+    background-color: #ffffff;
+    color: #1f2937;
+}
+
+body.light-mode .bg-gray-900 {
+    background-color: #f3f4f6;
+}
+
+body.light-mode .bg-gray-800 {
+    background-color: #e5e7eb;
+}
+
+body.light-mode .bg-black\/80 {
+    background-color: rgba(255, 255, 255, 0.8);
+}
+
+body.light-mode .text-white {
+    color: #1f2937;
+}
+
+body.light-mode .text-gray-300 {
+    color: #4b5563;
+}
+
+body.light-mode .text-gray-400 {
+    color: #6b7280;
+}
+
+body.light-mode .text-gray-500 {
+    color: #9ca3af;
+}
+
+body.light-mode .text-gray-600 {
+    color: #6b7280;
+}
+
+body.light-mode .border-gray-700 {
+    border-color: #d1d5db;
+}
+
+body.light-mode .border-gray-800 {
+    border-color: #e5e7eb;
+}
+
+body.light-mode .hero-glow {
+    background: radial-gradient(ellipse at center, rgba(59, 130, 246, 0.2) 0%, rgba(59, 130, 246, 0.05) 40%, transparent 70%);
+}
+
+body.light-mode .search-input {
+    background-color: #f3f4f6;
+    border-color: #d1d5db;
+    color: #1f2937;
+}
+
+body.light-mode .search-input::placeholder {
+    color: #9ca3af;
+}
+
+body.light-mode ::-webkit-scrollbar-track {
+    background: #f3f4f6;
+}
+
+body.light-mode ::-webkit-scrollbar-thumb {
+    background: #d1d5db;
+}
+
+body.light-mode ::-webkit-scrollbar-thumb:hover {
+    background: #9ca3af;
+}

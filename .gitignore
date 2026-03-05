@@ -1,0 +1,35 @@
+# Secrets
+.env
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# Temp / cloned repos
+tmp/
+
+# Analysis output
+output/summary.json
+output/*.mmd
+
+# Rust build artifacts
+dep-extractor/target/
+
+# C++ build artifacts
+scanner/build/
+
+# Node / frontend
+node_modules/
+frontend/dist/
+frontend/.vite/
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/

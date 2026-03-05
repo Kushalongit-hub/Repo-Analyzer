@@ -1,0 +1,86 @@
+INFO:     Will watch for changes in these directories: ['F:\\Yoda 3.0\\nim-analyzer']
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     Started reloader process [13252] using StatReload
+INFO:     Started server process [11396]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:49630 - "GET /status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49641 - "GET /summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49655 - "POST /analyze HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49658 - "GET /status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49670 - "GET /status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49674 - "GET /status HTTP/1.1" 200 OK
+
++---------------------------- Repository Analysis ----------------------------+
+| lan-codesync-architect                                                      |
+| A React-based web app for LanCodeSync                                       |
++-----------------------------------------------------------------------------+
+
+Summary:
+This project is a web application built with React, allowing users to run their
+app locally. It provides a setup for a development environment and a preview 
+mode.
+
+Tech Stack: Node.js, TypeScript, React, D3, Vite
+
+Architecture: web app
+
+                                  Key Modules                                  
++-----------------------------------------------------------------------------+
+| Name      | Purpose                                                         |
+|-----------+-----------------------------------------------------------------|
+| App       | The main application component                                  |
+| index.tsx | The entry point of the application, rendering the App component |
++-----------------------------------------------------------------------------+
+
+Entry Points:
+  • index.tsx
+
+Notable Patterns:
+  • React Strict Mode
+
+Analysis error: 'charmap' codec can't encode character '\u2713' in position 0: character maps to <undefined>
+INFO:     127.0.0.1:49677 - "GET /status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49700 - "GET /summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49704 - "POST /analyze HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49710 - "GET /status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49719 - "GET /status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49726 - "GET /status HTTP/1.1" 200 OK
+
++---------------------------- Repository Analysis ----------------------------+
+| Lan CodeSync Architect                                                      |
+| A React application with Vite and TypeScript support                        |
++-----------------------------------------------------------------------------+
+
+Summary:
+This project is a React application that utilizes Vite for development and 
+TypeScript for type checking. It appears to be set up for local development, 
+with a focus on ease of setup and execution. The project's purpose is likely to
+provide a framework or architecture for a specific use case, but without 
+further context, the exact use case is unclear. The project includes support 
+for the Gemini API via an environment variable. The project's layout and 
+dependencies suggest a focus on building a user interface that can leverage 
+data visualization, given the inclusion of D3.
+
+Tech Stack: React, TypeScript, Vite, D3, Node.js
+
+Architecture: web app
+
+                                  Key Modules                                  
++-----------------------------------------------------------------------------+
+| Name      | Purpose                                                         |
+|-----------+-----------------------------------------------------------------|
+| index.tsx | The entry point of the application, responsible for rendering   |
+|           | the React app                                                   |
++-----------------------------------------------------------------------------+
+
+Entry Points:
+  • index.tsx
+  • package.json
+
+Notable Patterns:
+  •Analysis error: 'charmap' codec can't encode character '\u1ea1' in position 3: character maps to <undefined>
+INFO:     127.0.0.1:49729 - "GET /status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49736 - "GET / HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:49736 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+WARNING:  StatReload detected changes in 'core\output_writer.py'. Reloading...
